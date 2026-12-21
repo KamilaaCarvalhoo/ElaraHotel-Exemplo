@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowDown,
@@ -12,6 +13,9 @@ import {
 } from "lucide-react";
 
 import "./Home.css";
+
+const publicAsset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
 const languages = [
   { code: "EN", name: "English", flag: "🇬🇧" },
@@ -27,6 +31,7 @@ const languages = [
 ];
 
 export default function Home() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -87,7 +92,7 @@ export default function Home() {
     }
 
     const params = new URLSearchParams({ checkIn, checkOut, guests });
-    window.location.href = `/booking?${params.toString()}`;
+    navigate({ pathname: "/rooms", search: params.toString() });
   };
 
   return (
@@ -103,9 +108,9 @@ export default function Home() {
           <a href="#hotel" onClick={() => setMobileMenu(false)}>
             {t("nav.hotel", { defaultValue: "THE HOTEL" })}
           </a>
-          <a href="/rooms" onClick={() => setMobileMenu(false)}>
+          <Link to="/rooms" onClick={() => setMobileMenu(false)}>
             {t("nav.rooms", { defaultValue: "ROOMS & SUITES" })}
-          </a>
+          </Link>
           <a href="#gastronomy" onClick={() => setMobileMenu(false)}>
             {t("nav.gastronomy", { defaultValue: "GASTRONOMY" })}
           </a>
@@ -168,7 +173,7 @@ export default function Home() {
       <section className="hero" id="home">
         <img
           className="hero-image"
-          src="/images/elara-hero.png"
+          src={publicAsset("images/elara-hero.png")}
           alt="ELARA luxury Mediterranean resort with infinity pool overlooking the sea at sunset"
           fetchPriority="high"
         />
@@ -282,7 +287,7 @@ export default function Home() {
         <div className="experience-container">
           <div className="experience-image-wrapper elara-reveal">
             <img
-              src="/images/elara-experience.png"
+              src={publicAsset("images/elara-experience.png")}
               alt="ELARA Mediterranean resort, infinity pool and white architecture"
               className="experience-image"
               loading="lazy"
@@ -343,7 +348,7 @@ export default function Home() {
 
         <div className="architecture-image-wrapper elara-reveal">
           <img
-            src="/images/elara-architecture.png"
+            src={publicAsset("images/elara-architecture.png")}
             alt="ELARA architecture with elegant white arches and Mediterranean sea view"
             className="architecture-image"
             loading="lazy"
