@@ -20,6 +20,13 @@ import {
 import { rooms } from "../../data/rooms";
 import "./Rooms.css";
 
+// Prefix public assets with Vite's base path.
+// Works both locally and on GitHub Pages.
+const publicAsset = (path: string) => {
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
+};
+
 function Rooms() {
   const { t } = useTranslation();
   const [activePlan, setActivePlan] = useState<string | null>(null);
@@ -109,7 +116,7 @@ function Rooms() {
                   onClick={() => setActiveImage({ roomId: room.id, index: 0 })}
                   aria-label={t("rooms.accessibility.openGallery", { name: t(`rooms.items.${room.id}.name`, { defaultValue: room.name }) })}
                 >
-                  <img src={room.gallery[0]} alt={t("rooms.accessibility.mainView", { name: t(`rooms.items.${room.id}.name`, { defaultValue: room.name }) })} loading={index === 0 ? "eager" : "lazy"} />
+                  <img src={publicAsset(room.gallery[0])} alt={t("rooms.accessibility.mainView", { name: t(`rooms.items.${room.id}.name`, { defaultValue: room.name }) })} loading={index === 0 ? "eager" : "lazy"} />
                   <span className="photo-caption"><span>01</span> {isPresidential ? t("rooms.gallery.presidential") : t("rooms.gallery.roomPhotography")}</span>
                   <span className="photo-expand"><Expand size={15} /></span>
                 </button>
@@ -122,7 +129,7 @@ function Rooms() {
                       onClick={() => setActiveImage({ roomId: room.id, index: imageIndex + 1 })}
                       aria-label={t("rooms.accessibility.viewPhoto", { name: t(`rooms.items.${room.id}.name`, { defaultValue: room.name }), number: imageIndex + 2 })}
                     >
-                      <img src={image} alt={t("rooms.accessibility.photoView", { name: t(`rooms.items.${room.id}.name`, { defaultValue: room.name }), number: imageIndex + 2 })} loading="lazy" />
+                      <img src={publicAsset(image)} alt={t("rooms.accessibility.photoView", { name: t(`rooms.items.${room.id}.name`, { defaultValue: room.name }), number: imageIndex + 2 })} loading="lazy" />
                       <span className="room-photo-number">{String(imageIndex + 2).padStart(2, "0")}</span>
                     </button>
                   ))}
@@ -201,7 +208,7 @@ function Rooms() {
             </div>
             <div className="floorplan-image-wrap">
               <img
-                src={selectedPlanRoom.floorPlan}
+                src={publicAsset(selectedPlanRoom.floorPlan)}
                 alt={t("rooms.accessibility.floorPlanFor", { name: t(`rooms.items.${selectedPlanRoom.id}.name`, { defaultValue: selectedPlanRoom.name }) })}
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
@@ -216,7 +223,7 @@ function Rooms() {
             </div>
             <div className="floorplan-modal-footer">
               <span>{t("rooms.floorPlan.collection")}</span>
-              <a href={selectedPlanRoom.floorPlan} target="_blank" rel="noreferrer" className="floorplan-open">{t("rooms.floorPlan.openFullSize")} <Maximize2 size={15} /></a>
+              <a href={publicAsset(selectedPlanRoom.floorPlan)} target="_blank" rel="noreferrer" className="floorplan-open">{t("rooms.floorPlan.openFullSize")} <Maximize2 size={15} /></a>
             </div>
           </div>
         </div>
@@ -227,7 +234,7 @@ function Rooms() {
           <button className="lightbox-close" type="button" onClick={() => setActiveImage(null)} aria-label={t("rooms.accessibility.closeGallery")}><X size={23} /></button>
           <button className="lightbox-arrow lightbox-prev" type="button" aria-label={t("rooms.accessibility.previousPhoto")} onClick={(event) => { event.stopPropagation(); setActiveImage({ ...activeImage, index: (activeImage.index - 1 + selectedImageRoom.gallery.length) % selectedImageRoom.gallery.length }); }}><ChevronLeft size={28} /></button>
           <div className="lightbox-content" onClick={(event) => event.stopPropagation()}>
-            <img src={selectedImageRoom.gallery[activeImage.index]} alt={t("rooms.accessibility.imageNumber", { name: t(`rooms.items.${selectedImageRoom.id}.name`, { defaultValue: selectedImageRoom.name }), number: activeImage.index + 1 })} />
+            <img src={publicAsset(selectedImageRoom.gallery[activeImage.index])} alt={t("rooms.accessibility.imageNumber", { name: t(`rooms.items.${selectedImageRoom.id}.name`, { defaultValue: selectedImageRoom.name }), number: activeImage.index + 1 })} />
             <div className="lightbox-caption"><span>{selectedImageRoom.name}</span><strong>{String(activeImage.index + 1).padStart(2, "0")} <i>/</i> {String(selectedImageRoom.gallery.length).padStart(2, "0")}</strong></div>
           </div>
           <button className="lightbox-arrow lightbox-next" type="button" aria-label={t("rooms.accessibility.nextPhoto")} onClick={(event) => { event.stopPropagation(); setActiveImage({ ...activeImage, index: (activeImage.index + 1) % selectedImageRoom.gallery.length }); }}><ChevronRight size={28} /></button>
