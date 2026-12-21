@@ -1,0 +1,163 @@
+
+.experience-section {
+  padding: 130px 7%;
+  background: #f8f5ee;
+  overflow: hidden;
+}
+
+.experience-container {
+  max-width: 1450px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 9%;
+}
+
+.experience-image-wrapper {
+  position: relative;
+}
+
+.experience-image-reveal {
+  overflow: hidden;
+}
+
+.experience-image {
+  display: block;
+  width: 100%;
+  height: 690px;
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 1.4s ease;
+}
+
+.experience-image-wrapper:hover .experience-image {
+  transform: scale(1.035);
+}
+
+.experience-image-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 17px;
+
+  color: #9c917d;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.experience-content {
+  padding: 45px 0;
+}
+
+.experience-overline {
+  color: #a38d69;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.experience-content h2 {
+  margin: 32px 0;
+
+  color: #31474c;
+
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 5vw, 75px);
+  line-height: 1.12;
+  font-weight: 400;
+}
+
+.experience-content h2 em {
+  color: #aa9677;
+  font-weight: 400;
+}
+
+.experience-divider {
+  width: 65px;
+  height: 1px;
+  margin-bottom: 30px;
+  background: #c5ad88;
+}
+
+.experience-content p {
+  max-width: 430px;
+
+  color: #777970;
+
+  font-size: 13px;
+  line-height: 2.2;
+  font-weight: 300;
+}
+
+.experience-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+
+  margin-top: 40px;
+  padding-bottom: 12px;
+
+  color: #31474c;
+  border-bottom: 1px solid #c5ad88;
+
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 2px;
+
+  transition: gap .3s;
+}
+
+.experience-link:hover {
+  gap: 30px;
+}
+
+.experience-signature {
+  display: block;
+  margin-top: 85px;
+
+  color: #aaa18f;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+  .experience-section {
+    padding: 90px 6%;
+  }
+
+  .experience-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .experience-image {
+    height: 550px;
+  }
+
+  .experience-content {
+    padding: 0;
+  }
+
+  .experience-signature {
+    margin-top: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-section {
+    padding: 70px 22px;
+  }
+
+  .experience-image {
+    height: 420px;
+  }
+
+  .experience-content h2 {
+    font-size: 48px;
+  }
+
+  .experience-content p {
+    font-size: 12px;
+  }
+}
