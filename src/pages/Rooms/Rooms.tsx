@@ -24,7 +24,7 @@ import "./Rooms.css";
 // Works both locally and on GitHub Pages.
 const publicAsset = (path: string) => {
   if (/^(https?:|data:|blob:)/i.test(path)) return path;
-  return `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, "")}`;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 };
 
 function Rooms() {
