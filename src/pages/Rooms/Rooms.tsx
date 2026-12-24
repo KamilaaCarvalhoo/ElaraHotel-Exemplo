@@ -17,7 +17,6 @@ import {
   Waves,
   X,
   Box,
-  Play,
   Film,
 } from "lucide-react";
 import { rooms } from "../../data/rooms";
